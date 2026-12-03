@@ -72,7 +72,7 @@ function renderRelease(r) {
 
 function renderLive() {
   return el('section', { class: 'section', 'aria-labelledby': 'live-h' },
-    el('h2', { id: 'live-h' }, 'footage'),
+    el('h2', { id: 'live-h' }, 'clips'),
     el('div', { class: 'live-grid' },
       LIVE.map((v) => el('a', { class: 'card live', href: v.url, ...ext(v.url) },
         el('img', { src: v.thumb, alt: '', loading: 'lazy', width: 480, height: 360 }),
