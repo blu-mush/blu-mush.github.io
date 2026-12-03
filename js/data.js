@@ -23,7 +23,7 @@ export const RELEASES = [
   {
     id: 'light-on',
     title: 'light on',
-    kind: 'single',
+    kind: '',
     date: '2026.07.20',
     cover: 'assets/img/cover-light-on.jpg',
     lyrics: 'light-on',
@@ -58,8 +58,8 @@ export const RELEASES = [
   },
   {
     id: 'wanderlust',
-    title: 'wanderlust',
-    kind: 'demo',
+    title: 'wanderlust (demo)',
+    kind: '',
     date: '',
     cover: 'assets/img/cover-wanderlust.jpg',
     lyrics: 'wanderlust',
@@ -173,45 +173,4 @@ export const FOG_WRITING = [
   'a silent place',
   'i hear',
   'Wander in the biggest lawn',
-];
-
-// ---------- 突然冒出來的話 ----------
-// 只用歌詞裡的句子
-export const CHATTER = [
-  // light on
-  'When you leave the light on, I see from a distant star.',
-  'Waiting for the rain to stop',
-  'Through the shine, to the night, till this dive…',
-  'Those are the movies we left them half way',
-  'are we now entering the scene?',
-  'think I will know when the light’s out',
-  // cross the still
-  'In my dream, a silent place.',
-  'In my mind, but not my view.',
-  'save those words if they won’t be mine',
-  'Not the why and not the who, just the way it flowers.',
-  // wanderlust
-  'A glitter far from the eastern side',
-  'now you’re drifting, no longer awake',
-  'where echoes play',
-  'Fold turns into folds',
-  'lift up my head, the water goes to ears',
-  // i hear
-  'Picture us in the same old place',
-  'guess you’re just stuck in my dream',
-  'one thought at a time',
-  // why always like... you just know
-  'it seems so limerent',
-  'why always like... you just know',
-  // song of winter's approach
-  'I can’t see the world you in it',
-  'It’s under film just brought from the sea',
-  'just like a moss and me',
-  'But summertime is passing',
-  // caterpillar
-  'Sense of tide',
-  'in the haven made of silk glands',
-  // detoss
-  'Curiosity, unknown, the fast pace pulls me in',
-  'Guess i felt a lump in my throat',
 ];

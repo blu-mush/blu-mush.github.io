@@ -1,4 +1,4 @@
-import { BAND, SOCIALS, RELEASES, LIVE, LYRICS_ONLY, EVERYWHERE, LYRICS_CREDIT, ABOUT, MEMBERS, NEXT_SHOW, PAST_SHOWS, ROLL, MERCH, FOG_WRITING, CHATTER } from './data.js';
+import { BAND, SOCIALS, RELEASES, LIVE, LYRICS_ONLY, EVERYWHERE, LYRICS_CREDIT, ABOUT, MEMBERS, NEXT_SHOW, PAST_SHOWS, ROLL, MERCH, FOG_WRITING } from './data.js';
 import { LYRICS } from './lyrics.js';
 import { ICONS } from './icons.js';
 import { initFog } from './fog.js';
@@ -72,7 +72,7 @@ function renderRelease(r) {
 
 function renderLive() {
   return el('section', { class: 'section', 'aria-labelledby': 'live-h' },
-    el('h2', { id: 'live-h' }, 'live'),
+    el('h2', { id: 'live-h' }, 'footage'),
     el('div', { class: 'live-grid' },
       LIVE.map((v) => el('a', { class: 'card live', href: v.url, ...ext(v.url) },
         el('img', { src: v.thumb, alt: '', loading: 'lazy', width: 480, height: 360 }),
@@ -150,16 +150,14 @@ function renderListen() {
 }
 
 function renderShows() {
+  // 有下一場才顯示；沒有就不放任何東西
   const next = NEXT_SHOW
     ? el('div', { class: 'card next-show' },
         el('span', { class: 'sub' }, 'next'),
         el('span', { class: 'title' }, `${NEXT_SHOW.date}　${NEXT_SHOW.venue}`),
         NEXT_SHOW.with ? el('span', { class: 'sub' }, `w/ ${NEXT_SHOW.with}`) : null,
         NEXT_SHOW.url ? el('a', { class: 'platform', href: NEXT_SHOW.url, ...ext(NEXT_SHOW.url) }, el('span', {}, '購票 / 資訊')) : null)
-    : el('a', { class: 'card next-show empty', href: SOCIALS[0].url, ...ext(SOCIALS[0].url) },
-        el('span', { class: 'sub' }, 'next'),
-        el('span', { class: 'title' }, '下一場還在霧裡'),
-        el('span', { class: 'sub' }, '追蹤 IG 等消息 →'));
+    : null;
 
   const wall = el('div', { class: 'poster-wall', tabindex: 0, 'aria-label': '過去的演出海報，可左右滑動' },
     PAST_SHOWS.map((s) => el('a', { class: 'poster', href: s.poster, ...ext(s.poster) },
@@ -254,72 +252,6 @@ function initCaterpillar() {
   update();
 }
 
-// 突然冒出來的話：群組裡常說的話、歌詞片段，隨機在畫面上冒出來又消失
-function initChatter() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const layer = el('div', { class: 'chatter', 'aria-hidden': 'true' });
-  document.body.append(layer);
-  let last = '';
-  const pick = () => {
-    let t;
-    do { t = CHATTER[Math.floor(Math.random() * CHATTER.length)]; } while (t === last && CHATTER.length > 1);
-    return (last = t);
-  };
-  const r = (a, b) => a + Math.random() * (b - a);
-
-  // 把一句歌詞拆成一個一個字，每個字有自己的出現時間、一點點歪斜和高低差，像手寫
-  function write(text) {
-    const n = el('span', { class: 'say' });
-    let t = 0;
-    for (const word of text.split(' ')) {
-      const w = el('span', { class: 'word' });   // 以「字詞」為單位換行，不會把單字拆開
-      for (const ch of word) {
-        const c = el('span', { class: 'ch' }, ch);
-        c.style.animationDelay = `${t.toFixed(0)}ms`;
-        c.style.setProperty('--dy', `${r(-1.6, 1.6).toFixed(1)}px`);
-        c.style.setProperty('--rot', `${r(-4, 4).toFixed(1)}deg`);
-        w.append(c);
-        // 寫字的速度不固定：大部分 70～120 毫秒一個字，偶爾停頓一下
-        t += r(70, 120) + (Math.random() < 0.06 ? r(150, 320) : 0);
-      }
-      n.append(w, ' ');
-      t += r(60, 140);   // 字詞之間，筆抬起來的停頓
-    }
-    return { n, writeTime: t };
-  }
-
-  function pop(x, y) {
-    const { n, writeTime } = write(pick());
-    const vw = innerWidth, vh = innerHeight;
-    if (x == null) {
-      // 隨機位置：偏向左右兩側，少擋到中間的連結
-      const side = Math.random() < 0.5;
-      x = side ? vw * r(0.04, 0.3) : vw * r(0.45, 0.7);
-      y = vh * r(0.12, 0.84);
-    }
-    n.style.setProperty('--tilt', `${r(-5, 5).toFixed(1)}deg`);
-    n.style.setProperty('--size', `${Math.round(r(22, 34))}px`);
-    n.style.visibility = 'hidden';
-    layer.append(n);
-    // 量好大小後，確保整句都在畫面內
-    const box = n.getBoundingClientRect();
-    n.style.left = `${Math.max(12, Math.min(x, vw - box.width - 12))}px`;
-    n.style.top = `${Math.max(12, Math.min(y, vh - box.height - 12))}px`;
-    n.style.visibility = '';
-    // 寫完停一會兒，再像霧氣長回來一樣暈開消失
-    const hold = 2600;
-    n.style.setProperty('--fade-at', `${(writeTime + hold).toFixed(0)}ms`);
-    setTimeout(() => n.remove(), writeTime + hold + 1800);
-    while (layer.children.length > 4) layer.firstChild.remove();
-  }
-  // 自己冒出來：大約一分鐘一句（55～65 秒之間隨機）
-  // 第一句在進站幾秒後出現，之後才是每分鐘一句
-  function loop() {
-    if (!document.hidden) pop();
-    setTimeout(loop, r(55000, 65000));
-  }
-  setTimeout(loop, r(3000, 6000));
-}
 
 // ---------- 組裝 ----------
 const app = document.getElementById('app');
@@ -341,7 +273,6 @@ app.append(
   renderFooter(),
 );
 initCaterpillar();
-initChatter();
 
 // ---------- 霧 ----------
 const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });

@@ -662,39 +662,6 @@ a:focus-visible, summary:focus-visible {
   .frame img { filter: none; transform: none; }
 }
 
-/* 偶爾出現的歌詞：一個字一個字手寫出來 */
-.chatter { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-.say {
-  position: absolute;
-  max-width: min(78vw, 520px);
-  transform: rotate(var(--tilt, 0deg));
-  transform-origin: left center;
-  font-family: 'Reenie Beanie', cursive;
-  font-size: var(--size, 26px);
-  line-height: 1.05;
-  color: rgba(24, 32, 28, 0.85);
-  text-shadow: 0 0 6px rgba(238, 243, 239, 0.95), 0 0 14px rgba(238, 243, 239, 0.75);
-  /* 寫完之後整句暈開消失 */
-  animation: say-out 1.6s ease var(--fade-at, 4000ms) forwards;
-}
-.say .word { display: inline-block; white-space: nowrap; }
-.say .ch {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(calc(var(--dy, 0px) + 3px)) rotate(var(--rot, 0deg)) scale(0.85);
-  filter: blur(2.5px);
-  /* 每個字：像筆尖剛碰到起霧的玻璃，先糊糊的，再變清楚 */
-  animation: ink 0.42s cubic-bezier(.2, .7, .3, 1) forwards;
-}
-@keyframes ink {
-  0%   { opacity: 0; filter: blur(2.5px); transform: translateY(calc(var(--dy, 0px) + 3px)) rotate(var(--rot, 0deg)) scale(0.85); }
-  60%  { opacity: 1; filter: blur(0.4px); }
-  100% { opacity: 1; filter: blur(0); transform: translateY(var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(1); }
-}
-@keyframes say-out {
-  to { opacity: 0; filter: blur(6px); }
-}
-
 /* 頁尾：聆聽、追蹤 */
 .foot-group { margin-bottom: 22px; }
 .foot-group h2 {
