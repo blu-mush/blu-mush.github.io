@@ -345,7 +345,6 @@ initCaterpillar();
 initChatter();
 
 // ---------- 霧 ----------
-const hint = document.getElementById('hint');
 const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 const portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
 const photoSrc = portrait ? 'assets/img/bg-portrait.jpg' : 'assets/img/bg-landscape.jpg';
@@ -359,7 +358,6 @@ Promise.all([load(photoSrc), load('assets/img/frost.jpg'), fontReady]).then(([ph
     glow: document.getElementById('glow'),
     writing: FOG_WRITING,
     photo, frost,
-    onFirstWipe: () => hint.classList.add('gone'),
   });
   document.body.classList.add('fog-ready');
 }).catch(() => {
