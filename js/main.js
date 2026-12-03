@@ -203,11 +203,41 @@ function renderAbout() {
   return section('about', 'about', el('div', { class: 'card about' }, tabs, body, members));
 }
 
+// 周邊：兩個可以點的按鈕（去背的實物），點了展開大圖
 function renderMerch() {
+  const dialog = el('dialog', { class: 'merch-dialog', 'aria-label': '周邊圖片' });
+  const close = el('button', { type: 'button', class: 'dialog-close', 'aria-label': '關閉' }, '✕');
+  const body = el('div', { class: 'dialog-body' });
+  dialog.append(close, body);
+  close.addEventListener('click', () => dialog.close());
+  // 點圖片以外的地方也會關閉
+  dialog.addEventListener('click', (e) => { if (e.target === dialog || e.target === body) dialog.close(); });
+  document.body.append(dialog);
+
+  const open = (item) => {
+    body.replaceChildren(
+      el('div', { class: `dialog-images ${item.kind}` },
+        item.images.map((src, i) => el('img', { src, alt: `${item.name}${item.images.length > 1 ? ` ${i + 1}` : ''}` }))),
+      el('p', { class: 'dialog-caption' }, item.name, el('span', { class: 'sub' }, MERCH.note)));
+    dialog.showModal();
+  };
+
+  const buttons = MERCH.items.map((item) => {
+    const art = item.kind === 'stickers'
+      // 貼紙：四張疊在一起，微微散開
+      ? el('span', { class: 'merch-art stack' }, item.images.map((src) => el('img', { src, alt: '', loading: 'lazy' })))
+      : el('span', { class: 'merch-art album' }, el('img', { src: item.images[0], alt: '', loading: 'lazy' }));
+    const b = el('button', { type: 'button', class: `merch-item ${item.kind}`, 'aria-haspopup': 'dialog' },
+      art,
+      el('span', { class: 'merch-name' }, item.name),
+      el('span', { class: 'merch-more', 'aria-hidden': 'true' }, '＋ 點開看'));
+    b.addEventListener('click', () => open(item));
+    return b;
+  });
+
   return section('merch', 'merch',
-    el('div', { class: 'card merch' },
-      el('ul', {}, MERCH.items.map((t) => el('li', {}, t))),
-      el('p', { class: 'sub' }, MERCH.note)));
+    el('div', { class: 'merch-grid' }, buttons),
+    el('p', { class: 'merch-note' }, MERCH.note));
 }
 
 // 毛毛蟲：往下捲，牠就往前爬

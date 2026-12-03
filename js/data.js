@@ -148,7 +148,20 @@ export const ROLL = Array.from({ length: 16 }, (_, i) => `assets/img/roll/${Stri
 // ---------- 周邊 ----------
 export const MERCH = {
   note: '現場演出時販售',
-  items: ['貼紙', 'Total Feedback 2026 合輯'],
+  items: [
+    {
+      id: 'total-feedback',
+      name: 'Total Feedback 2026 合輯',
+      kind: 'album',
+      images: ['assets/img/merch/total-feedback-2026.jpg'],
+    },
+    {
+      id: 'stickers',
+      name: '貼紙',
+      kind: 'stickers',
+      images: [1, 2, 3, 4].map((n) => `assets/img/merch/sticker-${n}.jpg`),
+    },
+  ],
 };
 
 // ---------- 霧上的字 ----------
