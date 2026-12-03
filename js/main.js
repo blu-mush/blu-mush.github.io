@@ -229,8 +229,7 @@ function renderMerch() {
       : el('span', { class: 'merch-art album' }, el('img', { src: item.images[0], alt: '', loading: 'lazy' }));
     const b = el('button', { type: 'button', class: `merch-item ${item.kind}`, 'aria-haspopup': 'dialog' },
       art,
-      el('span', { class: 'merch-name' }, item.name),
-      el('span', { class: 'merch-more', 'aria-hidden': 'true' }, '＋ 點開看'));
+      el('span', { class: 'merch-name' }, item.name));
     b.addEventListener('click', () => open(item));
     return b;
   });

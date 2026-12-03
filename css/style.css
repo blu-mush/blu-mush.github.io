@@ -574,7 +574,6 @@ a:focus-visible, summary:focus-visible {
 .merch-art.stack img:nth-child(3) { top: 50%; transform: rotate(-2deg); }
 .merch-art.stack img:nth-child(4) { top: 68%; transform: rotate(5deg); }
 .merch-name { font-family: var(--sans); font-size: 13px; font-weight: 500; line-height: 1.4; text-align: center; word-break: keep-all; }
-.merch-more { font-size: 11px; letter-spacing: 0.1em; color: var(--ink-soft); }
 .merch-note {
   margin: 10px 4px 0;
   font-family: var(--sans);
@@ -587,7 +586,6 @@ a:focus-visible, summary:focus-visible {
   .merch-item:hover .merch-art.album img { transform: rotate(0deg) scale(1.03); }
   .merch-item:hover .merch-art.stack img:nth-child(1) { transform: rotate(-9deg) translateY(-6px); }
   .merch-item:hover .merch-art.stack img:nth-child(4) { transform: rotate(8deg) translateY(6px); }
-  .merch-item:hover .merch-more { color: var(--ink); }
 }
 .merch-item:active { background: var(--acid); }
 
